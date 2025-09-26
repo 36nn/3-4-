@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        // Переключатель темы для about.html
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggle = document.getElementById('themeToggle');
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                themeToggle.textContent = newTheme === 'dark' ? '☀️ Светлая тема' : '🌙 Темная тема';
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="theme-switcher">
+        <button class="theme-switcher__button" id="themeToggle" type="button">🌙 Темная тема</button>
+    </div>
+
+    <h1>О нас</h1>
+    <p>Это страница "О нас" с подключенными стилями.</p>
+
+    <!-- Responsive изображение -->
+    <picture>
+        <source media="(max-width: 600px)" srcset="https://via.placeholder.com/400x300?text=Mobile">
+        <source media="(max-width: 1200px)" srcset="https://via.placeholder.com/800x600?text=Tablet">
+        <img src="https://via.placeholder.com/1200x800?text=Desktop" alt="Пример responsive изображения" class="responsive-image">
+    </picture>
+
+    <p><a href="index.html">Вернуться на главную</a></p>
+</body>
+</html>

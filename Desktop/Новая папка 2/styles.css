@@ -1,0 +1,75 @@
+/* БАЗА: читаемость и предсказуемость размеров */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+}
+
+/* Формы: размеры, отступы, визуальный порядок */
+label {
+    display: block;
+    margin: 0.5rem 0 0.25rem;
+}
+
+input, select, textarea, button {
+    width: 100%;
+    max-width: 480px;
+    padding: .6rem .8rem;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background: #fff;
+}
+
+/* Кнопка по умолчанию */
+button, [type="submit"] {
+    background: #28a745;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+/* Состояния: клавиатура/мышь/ошибки */
+:where(input, select, textarea, button):focus-visible {
+    outline: 2px solid #28a745;
+    outline-offset: 2px;
+}
+
+button:hover {
+    filter: brightness(0.95);
+}
+
+:disabled, [aria-disabled="true"] {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* Подсветка ошибочных полей (установите aria-invalid="true") */
+[aria-invalid="true"] {
+    border-color: #dc3545;
+}
+
+/* Модалка */
+dialog {
+    padding: 1.5rem;
+    border: none;
+    border-radius: 8px;
+}
+
+dialog::backdrop {
+    background: rgba(0,0,0,.6);
+}
+
+/* Форма внутри модалки */
+.form-actions {
+    display: flex;
+    gap: .5rem;
+    margin-top: 1rem;
+}
